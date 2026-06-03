@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>深圳园服务号 - 智慧园区服务平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .iphone-frame {
+            width: 390px;
+            height: 844px;
+            background-color: #ffffff;
+            border-radius: 44px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 0 0 8px #3a3a3a;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dynamic-island {
+            background: #111;
+            height: 54px;
+            border-radius: 0 0 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .service-header {
+            background: white;
+            padding: 12px 16px;
+            border-bottom: 0.5px solid #e9e9ef;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .service-info h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .service-info p {
+            font-size: 12px;
+            color: #6c6c70;
+        }
+
+        .follow-btn {
+            margin-left: auto;
+            background: #07c160;
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .content-container {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 120px;
+            scroll-behavior: smooth;
+        }
+
+        .wechat-bottom-menu {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            border-top: 1px solid #e1e1e8;
+            z-index: 999;
+        }
+
+        .main-menu-row {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+
+        .main-menu-item {
+            flex: 1;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .main-menu-item.active {
+            color: #2b9348;
+        }
+
+        .sub-menu-panel {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.1);
+            padding: 10px 0;
+            display: none;
+            margin-bottom: 4px;
+        }
+
+        .sub-menu-item {
+            padding: 12px 20px;
+            font-size: 14px;
+            color: #333;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sub-menu-item:hover {
+            background: #f5f5f5;
+        }
+
+        .section-card {
+            background: white;
+            margin: 12px 16px;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            border-left: 4px solid #2b9348;
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .szy-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .szy-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .project-box {
+            background: #f8f9fc;
+            border-radius: 16px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .project-box:hover {
+            background: #eef7f0;
+            transform: translateY(-2px);
+        }
+        .project-img {
+            width: 100%;
+            height: 80px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            object-fit: cover;
+        }
+        .project-box i {
+            font-size: 28px;
+            color: #2b9348;
+            margin-bottom: 8px;
+        }
+        .project-box .name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .article-link {
+            display: block;
+            padding: 12px;
+            background: #f8f9fc;
+            border-radius: 12px;
+            margin: 6px 0;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+        .article-link i {
+            color: #2b9348;
+            margin-right: 8px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .service-item {
+            background: #f8f9fc;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .service-item i {
+            font-size: 22px;
+            color: #2b9348;
+            margin-bottom: 6px;
+        }
+        .service-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tab-pane { display: none; }
+        .tab-pane.active-pane { display: block; }
+        .toast-msg {
+            position: fixed;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            z-index: 9999;
+        }
+
+        .menu-item {
+            background: #f8f9fc;
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .menu-item i {
+            font-size: 24px;
+            color: #2b9348;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .menu-item span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 0.5px solid #f0f0f0;
+            cursor: pointer;
+        }
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        .list-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .badge {
+            background: #eef5ec;
+            color: #2b6e3c;
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 10px;
+        }
+        .hotline {
+            background: #fef6e0;
+            padding: 12px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+        }
+        .btn-outline {
+            border: 1px solid #2b9348;
+            background: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #2b9348;
+            text-align:center;
+        }
+        .intro-text {
+            background: #f0f7f0;
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #2c3e2f;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="iphone-frame">
+    <div class="dynamic-island">
+        <span>9:41</span>
+        <div><i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></div>
+    </div>
+
+    <div class="service-header">
+        <div class="avatar">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/5632106438b8491eadd9ac7a4b9d9131.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260528105808F86C0123EE3FC0471F34&rrcfp=d52e923b&x-expires=1780541888&x-signature=AQrDj82iIHTZdFEZdduGBF%2FQ864%3D" alt="深圳园图标">
+        </div>
+        <div class="service-info">
+            <h2>深圳园服务号</h2>
+            <p>智慧园区 · 产城融合</p>
+        </div>
+        <div class="follow-btn">已关注</div>
+    </div>
+
+    <div class="content-container">
+        <!-- 园区招商 -->
+        <div class="tab-pane active-pane" id="paneInvest">
+            <div class="section-card" id="menu_园区介绍">
+                <div class="card-title">
+                    <div class="szy-icon">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/4fbffbe375d9484fbd3401ac2099d5d4.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605281101007E544647A13ADC05F0CA&rrcfp=d52e923b&x-expires=1780542060&x-signature=d9rIis643NwMuO5K69jTGQ3jMmU%3D" alt="走进深圳园">
+                    </div>
+                    走进深圳园
+                </div>
+                <div class="intro-text">
+                    <i class="fas fa-map-marker-alt"></i> 深圳园 · 雄安桥头堡 · 新一代信息技术/智能制造/现代服务产业高地
+                </div>
+                <a class="article-link" href="https://mp.weixin.qq.com/" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> 查看【保定深圳园】官方介绍
+                </a>
+            </div>
+
+            <div class="section-card" id="menu_载体房源">
+                <div class="card-title">🏢 载体与房源</div>
+                <div class="grid-2x2">
+                    <div class="project-box" onclick="goArticle('https://mp.weixin.qq.com/s/F9rGCKbkm2ky_ZKDRnLPKQ')">
+                        <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/5cf77d08bb274da195f3f4a6b15ce7b2.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605281050502650424D2BD95DFB1A45&rrcfp=d52e923b&x-expires=1780541451&x-signature=7n0aotyoEo7cfJawojR6%2B6raYUM%3D" class="project-img" alt="创投中心">
+                        <div class="name">创投中心</div>
+                    </div>
+                    <div class="project-box" onclick="goArticle('https://mp.weixin.qq.com/s/a-ycIqzxiV-a8D9rRW5J3A')">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/1f20151992eb4c86ae2b0dabef280477.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605281052329B8D0BA8F9F7481FE40D&rrcfp=d52e923b&x-expires=1780541552&x-signature=TRY9bxg5hWFNwdl233EworF8Uo8%3D" class="project-img" alt="创业广场">
+                        <div class="name">创业广场</div>
+                    </div>
+                    <div class="project-box" onclick="goArticle('https://mp.weixin.qq.com/s/yodPsdEMHDuD5xyFfhKnlA')">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/37eb49aaf8684cfaa5197c9ce78ef2fd.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260528105358FF406D109DA525F59817&rrcfp=d52e923b&x-expires=1780541638&x-signature=ecn4lT1n3prRPekFnAnjqrQ1kYk%3D" class="project-img" alt="创智云谷">
+                        <div class="name">创智云谷</div>
+                    </div>
+                    <div class="project-box" onclick="goArticle('https://mp.weixin.qq.com/s/SxDZaQgWllDJKgqdxurynQ')">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/9c380f425f884bb3951df9cb446e8511.png~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=20260528105521F325C1D59C4DE3FB6BF3&rrcfp=d52e923b&x-expires=1780541721&x-signature=BB4zBgmiB%2BTzUH7%2F%2BtrbdyTZF%2Bg%3D" class="project-img" alt="数字产业基地">
+                        <div class="name">数字产业基地</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card" id="menu_园区展示">
+                <div class="card-title">📸 园区展示</div>
+                <a class="article-link" href="javascript:showDemoMsg('开启全景漫游体验')">
+                    <i class="fas fa-images"></i> 园区项目数字化全景沉浸式漫游体验
+                </a>
+
+                <div class="card-title" style="margin-top:8px">✨ 配套服务</div>
+                <div class="grid-3col">
+                    <div class="menu-item" onclick="showDemoMsg('查看生活配套')">
+                        <i class="fas fa-home"></i><span>生活配套</span>
+                    </div>
+                    <div class="menu-item" onclick="showDemoMsg('查看商务配套')">
+                        <i class="fas fa-briefcase"></i><span>商务配套</span>
+                    </div>
+                    <div class="menu-item" onclick="showDemoMsg('查看基础设施配套')">
+                        <i class="fas fa-city"></i><span>基础设施配套</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card" id="menu_企业风采">
+                <div class="card-title">🌟 入园企业风采</div>
+                <a class="article-link" href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzI1OTgwODQ0MA==&action=getalbum&album_id=3153036686357118981&scene=126&sessionid=1779935839122#wechat_redirect" target="_blank">
+                    <i class="fas fa-users"></i> 入园企业合集
+                </a>
+            </div>
+
+            <div class="section-card" id="menu_我要入驻">
+                <div class="card-title">📞 我要入驻</div>
+                <div class="hotline">
+                    <span><i class="fas fa-phone-alt"></i> 招商咨询热线</span>
+                    <span class="badge">7x24h</span>
+                </div>
+                <div class="btn-outline" style="margin-top:12px" onclick="showDemoMsg('预约成功，专员将尽快联系您')">立即预约入驻</div>
+            </div>
+        </div>
+
+        <!-- 园区服务 → 已调整：活动中心 ↑ 产业新闻 ↓ -->
+        <div class="tab-pane" id="paneService">
+            <div class="section-card" id="serviceCenterPage">
+                <div class="card-title">🏦 产业服务中心</div>
+                <div class="service-grid">
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-coins"></i><div class="service-name">金融服务</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-chart-pie"></i><div class="service-name">投融资</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-handshake"></i><div class="service-name">产业协同</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-video"></i><div class="service-name">宣传推广</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-copyright"></i><div class="service-name">知识产权</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-file-alt"></i><div class="service-name">政策指导</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-building-user"></i><div class="service-name">企业注册</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-gavel"></i><div class="service-name">法律援助</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-flask"></i><div class="service-name">科技成果</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-user-plus"></i><div class="service-name">人才招聘</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-calculator"></i><div class="service-name">财税代理</div></div>
+                    <div class="service-item" onclick="goArticle('https://mp.weixin.qq.com/')"><i class="fas fa-heart"></i><div class="service-name">心理辅导</div></div>
+                </div>
+            </div>
+
+            <!-- 园区活动中心（已放在上方） -->
+            <div class="section-card" id="menu_园区活动">
+                <div class="card-title">🎪 园区活动中心</div>
+                <a class="article-link" href="https://mp.weixin.qq.com/" target="_blank">
+                    <i class="fas fa-images"></i> 精彩回顾集锦
+                </a>
+            </div>
+
+            <!-- 园区产业新闻（放在活动中心下方） -->
+            <div class="section-card" id="menu_园区新闻">
+                <div class="card-title">📰 园区产业新闻</div>
+                <div class="grid-2x2">
+                    <div class="menu-item" onclick="showDemoMsg('查看企业新闻')">
+                        <i class="fas fa-newspaper"></i><span>企业新闻</span>
+                    </div>
+                    <div class="menu-item" onclick="showDemoMsg('查看产业快讯')">
+                        <i class="fas fa-bolt"></i><span>产业快讯</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card" id="menu_诉求反馈">
+                <div class="card-title">💬 企业诉求反馈</div>
+                <div class="menu-item" onclick="showDemoMsg('提交诉求/建议')">
+                    <i class="fas fa-comment-dots"></i><span>提交诉求/建议</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- i深圳园 → 已按指定顺序排序 -->
+        <div class="tab-pane" id="paneMine">
+            <!-- 1. AI园区助手 -->
+            <div class="section-card" id="menu_智能服务">
+                <div class="card-title">🤖 AI园区助手</div>
+                <div class="menu-item" onclick="showDemoMsg('智能客服 & 办事导航')" style="margin-bottom:8px;">
+                    <i class="fas fa-robot"></i><span>智能客服 & 办事导航</span>
+                </div>
+                <div style="color:#666; font-size:13px; text-align:center; line-height:1.5;">
+                    ✨ 支持语音问答，一键导航至园区各办事窗口
+                </div>
+            </div>
+
+            <!-- 2. 报事报修 -->
+            <div class="section-card" id="menu_报修报事">
+                <div class="card-title">🔧 我的报修/报事</div>
+                <div class="grid-2x2">
+                    <div class="menu-item" onclick="showDemoMsg('工单提交')"><i class="fas fa-clipboard-list"></i><span>工单提交</span></div>
+                    <div class="menu-item" onclick="showDemoMsg('进度查询')"><i class="fas fa-search"></i><span>进度查询</span></div>
+                </div>
+            </div>
+
+            <!-- 3. 我的账单 -->
+            <div class="section-card" id="menu_我的账单">
+                <div class="card-title">💰 我的账单</div>
+                <div class="grid-2x2">
+                    <div class="menu-item" onclick="showDemoMsg('账单查询')">
+                        <i class="fas fa-file-invoice"></i><span>账单查询</span>
+                    </div>
+                    <div class="menu-item" onclick="showDemoMsg('账单缴费')">
+                        <i class="fas fa-credit-card"></i><span>账单缴费</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 访客与停车 -->
+            <div class="section-card" id="menu_访客停车">
+                <div class="card-title">🚗 访客与停车</div>
+                <div class="grid-2x2">
+                    <div class="menu-item" onclick="showDemoMsg('访客预约')">
+                        <i class="fas fa-user-check"></i><span>访客预约</span>
+                    </div>
+                    <div class="menu-item" onclick="showDemoMsg('我的预约查询')">
+                        <i class="fas fa-clipboard-list"></i><span>我的预约查询</span>
+                    </div>
+                </div>
+                <div style="margin-top:10px;">
+                    <div class="menu-item" onclick="showDemoMsg('停车缴费')">
+                        <i class="fas fa-parking"></i><span>停车缴费</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 意见反馈 -->
+            <div class="section-card" id="menu_意见反馈">
+                <div class="card-title">💬 意见反馈</div>
+                <div class="menu-item" onclick="showDemoMsg('提交意见/建议')">
+                    <i class="fas fa-comment-dots"></i><span>提交意见/建议</span>
+                </div>
+            </div>
+
+            <!-- 6. 便捷缴费提醒 -->
+            <div class="section-card" style="background: #eef5ec;">
+                <div class="card-title">⚡ 便捷缴费提醒</div>
+                <div class="intro-text" onclick="showDemoMsg('水电费预付费储值、物业费在线缴纳，支持微信支付/对公转账')">
+                    <i class="fas fa-charging-station"></i> 预付费储值·在线缴费快捷入口
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部菜单 -->
+    <div class="wechat-bottom-menu">
+        <div class="main-menu-row">
+            <div class="main-menu-item" id="btnInvest">园区招商
+                <div class="sub-menu-panel" id="subInvest">
+                    <div class="sub-menu-item" onclick="jumpTo('menu_园区介绍')">走进深圳园</div>
+                    <div class="sub-menu-item" onclick="jumpTo('menu_载体房源')">载体与房源</div>
+                    <div class="sub-menu-item" onclick="jumpTo('menu_园区展示')">园区展示</div>
+                    <div class="sub-menu-item" onclick="jumpTo('menu_企业风采')">企业风采</div>
+                    <div class="sub-menu-item" onclick="jumpTo('menu_我要入驻')">我要入驻</div>
+                </div>
+            </div>
+            <div class="main-menu-item" id="btnService">园区服务
+                <div class="sub-menu-panel" id="subService">
+                    <div class="sub-menu-item" onclick="jumpTo('serviceCenterPage')">产业服务中心</div>
+                    <div class="sub-menu-item" onclick="jumpTo('menu_园区活动')">园区活动</div>
+                    <div class="sub-menu-item" onclick="jumpTo('menu_园区新闻')">产业新闻</div>
+                    <div class="sub-menu-item" onclick="jumpTo('menu_诉求反馈')">诉求反馈</div>
+                </div>
+            </div>
+            <div class="main-menu-item" id="btnMine">i深圳园
+                <div class="sub-menu-panel" id="subMine">
+                    <div class="sub-menu-item" onclick="jumpToMine('智能服务')">AI园区助手</div>
+                    <div class="sub-menu-item" onclick="jumpToMine('报修报事')">报事报修</div>
+                    <div class="sub-menu-item" onclick="jumpToMine('我的账单')">我的账单</div>
+                    <div class="sub-menu-item" onclick="jumpToMine('访客停车')">访客与停车</div>
+                    <div class="sub-menu-item" onclick="jumpToMine('意见反馈')">意见反馈</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showDemoMsg(msg) {
+        let t = document.createElement('div');
+        t.className = 'toast-msg';
+        t.innerText = msg;
+        document.body.appendChild(t);
+        setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.remove(),300)},1500);
+    }
+
+    const panes = { invest: document.getElementById('paneInvest'), service: document.getElementById('paneService'), mine: document.getElementById('paneMine') };
+    const mainBtns = { invest: document.getElementById('btnInvest'), service: document.getElementById('btnService'), mine: document.getElementById('btnMine') };
+    const subPanels = { invest: document.getElementById('subInvest'), service: document.getElementById('subService'), mine: document.getElementById('subMine') };
+
+    function switchMain(page){
+        Object.values(panes).forEach(p=>p.classList.remove('active-pane'));
+        Object.values(mainBtns).forEach(b=>b.classList.remove('active'));
+        panes[page].classList.add('active-pane');
+        mainBtns[page].classList.add('active');
+        closeAllSubMenu();
+    }
+
+    function closeAllSubMenu(){ Object.values(subPanels).forEach(s=>s.style.display='none'); }
+    function toggleSub(menu){ let t = subPanels[menu]; t.style.display = t.style.display=='block'?'none':'block'; }
+
+    mainBtns.invest.onclick = ()=>{switchMain('invest');};
+    mainBtns.service.onclick = ()=>{switchMain('service');};
+    mainBtns.mine.onclick = ()=>{switchMain('mine');};
+
+    mainBtns.invest.ontouchend = (e)=>{toggleSub('invest');e.stopPropagation();};
+    mainBtns.service.ontouchend = (e)=>{toggleSub('service');e.stopPropagation();};
+    mainBtns.mine.ontouchend = (e)=>{toggleSub('mine');e.stopPropagation();};
+
+    function goArticle(url){ window.open(url,'_blank'); closeAllSubMenu(); }
+    function showServiceCenter(){ switchMain('service'); }
+
+    function jumpTo(id){
+        switchMain('invest');
+        setTimeout(()=>{ let el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); },100);
+        closeAllSubMenu();
+    }
+
+    function jumpToMine(id){
+        switchMain('mine');
+        setTimeout(()=>{ let el = document.getElementById('menu_'+id); if(el) el.scrollIntoView({behavior:'smooth'}); },100);
+        closeAllSubMenu();
+    }
+
+    switchMain('invest');
+</script>
+</body>
+</html>
